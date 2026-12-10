@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMedChain: quantum circuits that read medical data</title>
+<meta name="description" content="An interactive tour of QMedChain: quantum and classical machine learning models for breast cancer and diabetes data.">
+<link rel="stylesheet" href="style.css?v=25">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="nav">
+  <div class="brand">QMed<span>Chain</span></div>
+  <div class="links">
+    <a href="#qubit">Qubit</a>
+    <a href="#encoding">Encoding</a>
+    <a href="#machine">The machine</a>
+    <a href="#lab">Model lab</a>
+    <a href="#doctor">Be the doctor</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#small">Small brain</a>
+    <a href="#few">Few patients</a>
+    <a href="#chain">Don't peek</a>
+    <a href="#wins">Wins</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">QMedChain research project</div>
+      <h1>Quantum circuits that <em>read medical data</em></h1>
+      <p class="lead">We taught small quantum circuits to find breast cancer and diabetes from simple medical numbers, and raced them against the best classical models.</p>
+      <div class="stats">
+        <div class="stat"><b data-count="1337">0</b><span>real patients</span></div>
+        <div class="stat"><b data-count="55">0</b><span>models compared</span></div>
+        <div class="stat"><b data-count="10">0</b><span>independent test rounds</span></div>
+        <div class="stat"><b data-count="4">0</b><span>qubits per circuit</span></div>
+      </div>
+      <div class="scroll-cue"><i></i>Scroll to start. You can drag the sphere.</div>
+    </div>
+    <canvas id="heroSphere"></canvas>
+  </div>
+</section>
+
+<!-- HEADLINE -->
+<section class="alt" id="story">
+  <div class="wrap reveal">
+    <div class="kicker">The short story</div>
+    <h2 class="title">A 45-number quantum model matches a 513-number neural network.</h2>
+    <p class="lead">On breast cancer data, the best quantum classifier scored 0.9952 out of 1. The best classical neural network scored 0.9957, with more than eleven times as many learned numbers.</p>
+    <div class="headline">
+      <div class="big"><b data-count="11.4" data-dec="1" data-suffix="x">0</b><span>smaller than the neural network, practically the same score</span></div>
+      <div class="big"><b data-count="8" data-suffix=" of 10">0</b><span>places in the breast cancer top 10 are quantum models</span></div>
+      <div class="big"><b>2 of 2</b><span>datasets where a quantum model is the best when we train on only 32 or 64 patients</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUBIT -->
+<section id="qubit">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 1. Meet the qubit</div>
+      <h2 class="title">A normal bit is a light switch. A qubit is an arrow that can point anywhere.</h2>
+      <p class="lead">Arrow up means 0, arrow down means 1. In between, the qubit is a mix of both. When we look at it (measure), it jumps to 0 or 1. The angle decides the chances.</p>
+    </div>
+    <div class="grid2 reveal">
+      <canvas id="qubitSphere"></canvas>
+      <div class="panel">
+        <label class="slider">Tilt the arrow <b id="thetaVal">60°</b></label>
+        <input type="range" id="theta" min="0" max="180" value="60">
+        <label class="slider">Spin it around <b id="phiVal">30°</b></label>
+        <input type="range" id="phi" min="0" max="360" value="30">
+        <div class="probs">
+          <div class="prob"><div class="lbl">Chance to see 0</div><div class="val" id="p0">75%</div><div class="bar"><i id="p0b"></i></div></div>
+          <div class="prob"><div class="lbl">Chance to see 1</div><div class="val" id="p1">25%</div><div class="bar"><i id="p1b"></i></div></div>
+        </div>
+        <div class="controls">
+          <button class="btn primary" id="measure1">Measure once</button>
+          <button class="btn" id="measure100">Measure 100 times</button>
+          <button class="btn" id="measureReset">Reset</button>
+        </div>
+        <div class="hist"><div><i id="h0"></i>0: <span id="c0">0</span></div><div><i id="h1"></i>1: <span id="c1">0</span></div></div>
+        <p class="hint" id="histNote">No measurements yet.</p>
+        <p class="hint">Spinning the arrow does not change the chances. It changes the phase, and a quantum circuit can use the phase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT TO QUBITS -->
+<section class="alt" id="encoding">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 2. A patient becomes qubits</div>
+      <h2 class="title">Three ways to put medical numbers into qubits.</h2>
+      <p class="lead">Pick a method and move the sliders. Under every qubit you see its two amplitudes: the numbers that describe the quantum state. Squared, they give the chances to see 0 or 1.</p>
+    </div>
+    <div class="controls reveal">
+      <div class="seg" data-group="enc"><button data-v="angle" class="on">Turn</button><button data-v="dense">Turn + spin</button><button data-v="amp">Amplitudes</button></div>
+    </div>
+    <div class="grid2 reveal" style="margin-top:10px;align-items:start">
+      <div class="panel">
+        <label class="slider">Blood sugar <b id="f0v">120</b></label><input type="range" id="f0" min="50" max="200" value="120">
+        <label class="slider">Body mass index <b id="f1v">32</b></label><input type="range" id="f1" min="18" max="50" value="32">
+        <label class="slider">Age <b id="f2v">35</b></label><input type="range" id="f2" min="21" max="80" value="35">
+        <label class="slider">Blood pressure <b id="f3v">72</b></label><input type="range" id="f3" min="40" max="120" value="72">
+        <div class="enc-text" id="encText"></div>
+      </div>
+      <div class="panel"><div id="encView"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MACHINE -->
+<section id="machine">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 3. The machine</div>
+      <h2 class="title">A model made of blocks. Every block can be classical or quantum.</h2>
+      <p class="lead">Click a block to switch it between a classical part (blue) and a quantum part (orange). Below the machine you see the test results of the chain you picked. Two combinations were never built, so those switches are locked.</p>
+    </div>
+    <div class="panel reveal" style="margin-top:40px">
+      <div class="hscroll"><svg id="pipe" viewBox="0 0 1000 230"></svg></div><p class="swipe">Swipe sideways to see the whole machine.</p>
+      <div class="pipe-info" id="pipeInfo">Click a block.</div>
+      <div class="combo" id="combo"></div>
+    </div>
+    <div class="reveal" style="margin-top:44px">
+      <h3 class="sub">Inside the block: <span id="insideName">Decide</span></h3>
+      <p class="hint" style="margin-top:4px">The same job, done two ways. The highlighted side is the version that is switched on above.</p>
+      <div class="inside">
+        <div class="panel side" id="insideC"><div class="side-t" style="color:var(--c)">Classical</div><svg viewBox="0 0 460 250"></svg><p></p></div>
+        <div class="panel side" id="insideQ"><div class="side-t" style="color:var(--q)">Quantum</div><svg viewBox="0 0 460 250"></svg><p></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL LAB -->
+<section id="lab">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 3b. Model lab</div>
+      <h2 class="title">Open every model and look inside.</h2>
+      <p class="lead">These are the real circuits of the project, built from the same settings as our code. Change the settings, press Run to send a patient through, and point at any gate to see what it does. All numbers are real test results.</p>
+    </div>
+    <div class="controls reveal">
+      <div class="seg" data-group="labtab"><button data-v="vqc" class="on">Classifier</button><button data-v="ae">Autoencoder</button><button data-v="kernel">Kernel</button><button data-v="chain">Chains</button></div>
+      <div class="seg" data-group="labds"><button data-v="wdbc" class="on">Breast cancer</button><button data-v="pima">Diabetes</button></div>
+    </div>
+    <div class="panel reveal lab">
+      <div class="lab-top"><div id="labControls" class="lab-controls"></div><button class="btn primary" id="labRun">Run a patient through</button></div>
+      <div class="hscroll lab-circ"><svg id="labCirc"></svg></div>
+      <div class="legend lab-legend"><span><i style="background:#1fc59c"></i>patient numbers go in</span><span><i style="background:#f47230"></i>learned (trainable)</span><span><i style="background:#8a93a6"></i>fixed gate</span><span><i style="background:#4a93ec"></i>classical step</span><span>dashed frame = one stage</span></div>
+      <div class="lab-bottom"><div id="labInfo" class="lab-info"></div><div id="labStats" class="lab-stats"></div></div>
+      <div id="labExtra" class="lab-extra"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="alt" id="doctor">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 4. You are the doctor</div>
+      <h2 class="title">These are real test patients. The quantum model gave each one a risk score.</h2>
+      <p class="lead">Drag the line. Everyone to the right of it is called sick. Try to find all sick patients without too many false alarms.</p>
+    </div>
+    <div class="controls reveal">
+      <div class="seg" data-group="docds"><button data-v="wdbc" class="on">Breast cancer</button><button data-v="pima">Diabetes</button></div>
+      <button class="btn primary" id="docBest">Use the model's own line</button>
+      <div class="legend"><span><i class="dot-s"></i>really sick</span><span><i class="dot-h"></i>really healthy</span></div>
+    </div>
+    <div class="panel reveal">
+      <canvas id="swarm"></canvas>
+      <div class="counts">
+        <div class="count good"><b id="ctp">0</b><span>sick patients found</span></div>
+        <div class="count bad"><b id="cfn">0</b><span>sick patients missed</span></div>
+        <div class="count bad"><b id="cfp">0</b><span>false alarms</span></div>
+        <div class="count good"><b id="ctn">0</b><span>healthy, correctly cleared</span></div>
+      </div>
+      <p class="hint" id="docNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- RANKING -->
+<section id="ranking">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 5. The big race</div>
+      <h2 class="title">Quantum and classical models, side by side.</h2>
+      <p class="lead">Every dot is a model, tested on 10 new splits of the patients. At the top the scores are almost the same. The difference is the size: the right column shows how many numbers each model had to learn.</p>
+    </div>
+    <div class="controls reveal">
+      <div class="seg" data-group="rkds"><button data-v="wdbc" class="on">Breast cancer</button><button data-v="pima">Diabetes</button></div>
+      <div class="seg" data-group="rkm"><button data-v="auc" class="on">ROC-AUC</button><button data-v="ap">AP</button><button data-v="mcc">MCC</button><button data-v="f1">F1</button></div>
+      <div class="seg" data-group="rkn"><button data-v="15" class="on">Top 15</button><button data-v="99">All</button></div>
+      <div class="seg" data-group="rkz"><button data-v="true" class="on">True scale</button><button data-v="zoom">Zoom in</button></div>
+    </div>
+    <div class="reveal">
+      <div class="legend" style="margin-bottom:14px"><span><i class="dot-q"></i>quantum</span><span><i class="dot-c"></i>classical</span><span class="callout" id="rkCallout"></span></div>
+      <div class="board" id="board"></div>
+      <div class="axis" id="rkAxis"><div></div><div></div><div class="ticks"></div><div></div><div class="wh">learned numbers</div></div>
+      <p class="hint" id="rkHint"></p>
+    </div>
+  </div>
+</section>
+
+<!-- SMALL BRAIN -->
+<section class="alt" id="small">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 6. Small brain, same smarts</div>
+      <h2 class="title">Quantum models get top scores with far fewer learned numbers.</h2>
+      <p class="lead">Each learned number is one square. Left: the best quantum classifier. Right: the best classical model. Their scores are almost the same. Switch the dataset to compare both.</p>
+    </div>
+    <div class="controls reveal" style="margin-top:36px">
+      <div class="seg" data-group="scds"><button data-v="wdbc" class="on">Breast cancer</button><button data-v="pima">Diabetes</button></div>
+      <div class="legend"><span><i class="dot-q"></i>quantum</span><span><i class="dot-c"></i>classical</span></div>
+    </div>
+    <div class="brains reveal" id="brains">
+      <div class="brain panel"><h3 style="color:var(--q)" id="brainQh"></h3><p id="brainQp"></p><div class="cells" id="brainQ"></div></div>
+      <div class="brain panel"><h3 style="color:var(--c)" id="brainCh"></h3><p id="brainCp"></p><div class="cells" id="brainC"></div></div>
+    </div>
+    <div class="panel reveal" style="margin-top:24px"><svg id="scatter"></svg><p class="hint">Point at a dot to see the model. Left = smaller model, up = better score. The best place is the top left corner. For kernel models the size is the number of kept training patients (support vectors) plus their weights, counted the same way as for the classical SVM.</p></div>
+  </div>
+</section>
+
+<!-- FEW-SHOT -->
+<section id="few">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 7. When data is rare</div>
+      <h2 class="title">With very few patients to learn from, quantum takes the lead.</h2>
+      <p class="lead">Hospitals often have little data. We trained every model on only 32, 64, 128 or 256 patients. Move the slider.</p>
+    </div>
+    <div class="grid2 reveal" style="align-items:start">
+      <div class="panel">
+        <div class="fs-n" id="fsN">32<small>training patients</small></div>
+        <input type="range" id="fsSlider" min="0" max="3" value="0" step="1">
+        <div class="controls"><div class="seg" data-group="fsds"><button data-v="pima" class="on">Diabetes</button><button data-v="wdbc">Breast cancer</button></div></div>
+        <p class="hint" id="fsNote"></p>
+      </div>
+      <div class="panel"><div class="fs-rows" id="fsRows"></div><p class="hint">ROC-AUC, mean of 10 rounds. The scale starts above zero to show the differences.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAIN -->
+<section class="alt" id="chain">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Step 8. Don't peek in the middle</div>
+      <h2 class="title">Looking at a quantum state destroys part of it. So we kept it quantum from start to end.</h2>
+      <p class="lead">Top: the information stays quantum between the blocks. Bottom: we measure in the middle and start again from normal numbers. Watch what reaches the end.</p>
+    </div>
+    <div class="panel reveal" style="margin-top:40px"><div class="hscroll"><svg id="chains" viewBox="0 0 1000 300"></svg></div><p class="swipe">Swipe sideways to see both chains to the end.</p></div>
+    <div class="duel reveal" id="duel">
+      <div class="panel"><h3>Breast cancer, ROC-AUC</h3>
+        <div class="hbar"><div class="lab"><span>Quantum all the way</span><b>0.9914</b></div><div class="tr"><i data-w="0.9914" style="background:var(--q)"></i></div></div>
+        <div class="hbar"><div class="lab"><span>Measured in the middle</span><b>0.9679</b></div><div class="tr"><i data-w="0.9679" style="background:var(--text3)"></i></div></div>
+      </div>
+      <div class="panel"><h3>Diabetes, ROC-AUC</h3>
+        <div class="hbar"><div class="lab"><span>Quantum all the way</span><b>0.8320</b></div><div class="tr"><i data-w="0.8320" style="background:var(--q)"></i></div></div>
+        <div class="hbar"><div class="lab"><span>Measured in the middle</span><b>0.7941</b></div><div class="tr"><i data-w="0.7941" style="background:var(--text3)"></i></div></div>
+      </div>
+    </div>
+    <p class="hint reveal">Bars start at 0.5, the score of a coin flip. The quantum-all-the-way chain won 10 of 10 rounds on diabetes and 8 of 10 on breast cancer.</p>
+  </div>
+</section>
+
+<!-- WINS -->
+<section id="wins">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Scoreboard</div>
+      <h2 class="title">Where the quantum models won.</h2>
+      <p class="lead">Mean results over 10 independent test rounds.</p>
+    </div>
+    <div class="wins reveal">
+      <div class="win"><div class="tag">Breast cancer · MCC</div><h3>Best overall balance of right and wrong answers</h3><div class="vs"><div class="qv"><b>0.9268</b>quantum</div><div class="cv"><b>0.9233</b>classical</div></div></div>
+      <div class="win"><div class="tag">Breast cancer · F1</div><h3>Best at finding cancer and being right about it</h3><div class="vs"><div class="qv"><b>0.9535</b>quantum</div><div class="cv"><b>0.9507</b>classical</div></div></div>
+      <div class="win"><div class="tag">Diabetes · AP</div><h3>Most precise when it says "diabetes"</h3><div class="vs"><div class="qv"><b>0.7381</b>quantum</div><div class="cv"><b>0.7311</b>classical</div></div></div>
+      <div class="win"><div class="tag">Similarity · breast cancer</div><h3>Quantum kernel beats the classical RBF kernel (on diabetes too: 0.8395 vs 0.8372)</h3><div class="vs"><div class="qv"><b>0.9944</b>quantum</div><div class="cv"><b>0.9930</b>classical</div></div></div>
+      <div class="win"><div class="tag">Diabetes · 32 patients</div><h3>Best when learning from very little data</h3><div class="vs"><div class="qv"><b>0.814</b>quantum</div><div class="cv"><b>0.805</b>classical</div></div></div>
+      <div class="win"><div class="tag">Breast cancer · model size</div><h3>Same league as the neural network, 11x smaller</h3><div class="vs"><div class="qv"><b>45</b>quantum</div><div class="cv"><b>513</b>classical</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b style="color:var(--text2)">QMedChain V3.</b> Data: WDBC (569 patients, breast cancer) and Pima Indians Diabetes (768 patients). Each model was trained on 60% of the patients, tuned on 20% and tested on the other 20%, with 10 different random splits. All numbers on this page are means over those 10 test rounds.</p>
+      <p>All quantum circuits ran on a simulator (PennyLane with PyTorch), with 4 qubits. The best single ROC-AUC score belongs to a classical neural network on both datasets (0.9957 vs 0.9952 and 0.8443 vs 0.8406). The quantum wins shown here are on other metrics, model size and small data.</p>
+    </div>
+    <div><p>Built with plain HTML, CSS and JavaScript. No tracking.</p></div>
+  </div>
+</footer>
+
+<div class="tip" id="tip"></div>
+<script src="mirror.js?v=2"></script>
+<script src="data.js?v=25"></script>
+<script src="app.js?v=26"></script>
+<script src="data_lab.js?v=26"></script>
+<script src="lab.js?v=26"></script>
+<script src="presenter.js?v=45"></script>
+</body>
+</html>
